@@ -28,7 +28,7 @@ class LoginScreen(ModalScreen[str]):
             yield Label("🧠 Velixar", id="login-logo")
             yield Label("Enter your API key to connect", id="login-subtitle")
             yield Input(placeholder="vx_...", password=True, id="api-key-input")
-            yield Label("Get your key at app.velixarai.com/settings/api-keys", id="login-hint")
+            yield Label("Get your key at velixarai.com/settings", id="login-hint")
 
     def on_input_submitted(self, event: Input.Submitted) -> None:
         key = event.value.strip()

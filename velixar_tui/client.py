@@ -4,7 +4,7 @@ import httpx
 from typing import Optional, Dict, Any, List, AsyncIterator
 
 
-API_BASE = "https://api.velixarai.com/v1"
+API_BASE = "https://api.velixarai.com"
 
 
 class VelixarClient:
@@ -34,9 +34,11 @@ class VelixarClient:
 
     async def search_memories(self, query: str, limit: int = 10) -> Dict[str, Any]:
         async with httpx.AsyncClient() as c:
-            r = await c.post(f"{self.base_url}/memory/search", headers=self._headers, json={
-                "query": query, "limit": limit,
-            })
+            r = await c.get(
+                f"{self.base_url}/memory/search",
+                headers=self._headers,
+                params={"q": query, "limit": limit},
+            )
             return r.json()
 
     async def list_memories(self, limit: int = 20, offset: int = 0) -> Dict[str, Any]:
