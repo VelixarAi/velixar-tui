@@ -59,9 +59,8 @@ class VelixarClient:
 
     async def chat(self, message: str, conversation_id: Optional[str] = None) -> Dict[str, Any]:
         """Send a chat message through the frontend API."""
-        chat_url = "https://p42munn3lg.execute-api.us-east-1.amazonaws.com/api/chat"
         async with httpx.AsyncClient(timeout=120) as c:
-            r = await c.post(chat_url, headers=self._headers, json={
+            r = await c.post(f"{self.base_url}/chat", headers=self._headers, json={
                 "message": message,
                 "conversation_id": conversation_id or "tui-session",
                 "history": [],
@@ -70,9 +69,8 @@ class VelixarClient:
 
     async def chat_stream(self, message: str, conversation_id: Optional[str] = None) -> AsyncIterator[str]:
         """Stream a chat response via SSE."""
-        chat_url = "https://p42munn3lg.execute-api.us-east-1.amazonaws.com/api/chat"
         async with httpx.AsyncClient(timeout=120) as c:
-            async with c.stream("POST", chat_url, headers=self._headers, json={
+            async with c.stream("POST", f"{self.base_url}/chat", headers=self._headers, json={
                 "message": message,
                 "conversation_id": conversation_id or "tui-session",
                 "history": [],
