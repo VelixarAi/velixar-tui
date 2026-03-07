@@ -8,7 +8,6 @@ from textual.reactive import reactive
 from textual.widgets import (
     Footer, Header, Input, Static, Label, Button,
     DataTable, TabbedContent, TabPane, TextArea,
-    LoadingIndicator, RichLog,
 )
 from textual.screen import ModalScreen
 
